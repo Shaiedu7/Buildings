@@ -1,4 +1,29 @@
 # Buildings
+
+## Receiving agent: start here
+
+The handoff package has been prepared and reviewed. Read in this order:
+
+1. **[HANDOFF-STATUS.md](HANDOFF-STATUS.md)** (this repo): a one-page summary of the review. It covers what was verified, what was fixed, every open issue, and the decisions still needed from the owner.
+2. **`Buildings-Resources-Handoff-2026-11-28-r2.zip`** (this repo): the package itself. Extract it outside this repo, then read these files inside it, in order:
+   - `HANDOFF-START-HERE.md`: purpose, snapshot (branch `Develop`, base `191d522`), boundaries and first task.
+   - `AGENTS.md`: working rules and **the report you must produce when you finish**.
+   - `KNOWN-ISSUES-AND-NEXT-STEPS.md`: each open problem with its cause, suggested fix, and whether it needs an owner decision.
+   - `CHANGE-REPORT.md`: what the review found and fixed ("Revision 2 corrections"), the exact commands and results (including Node 24 vs 25), and the security scan.
+   - `PRODUCT-WORKFLOWS.md`, `ARCHITECTURE-CODE-MAP.md`, `CONFIGURATION-REFERENCE.md`, `OFFLINE-TESTING.md`, `TEST-MATRIX.md`: product rules, code map, settings (placeholders only), setup and the test plan.
+
+Key points before you touch anything:
+- You have no access to the real databases, internal services or the private `@ced/dev` npm package. A connection or install failure here does not mean production is broken.
+- Do not start the API: in Development it runs migrations and background workers by default.
+- Placeholder SQL host names (`isolated-sql-host`) in the package's target-guard code must not be committed back over the real repository.
+- Do not settle open product decisions yourself. They are listed in HANDOFF-STATUS.md.
+
+The rest of this README is the original brief used to prepare the package.
+
+---
+
+## Original handoff brief
+
 Prepare a complete, secure handoff package for another coding agent that will work with this application through GitHub and VS Code. The receiving agent will not have access to our databases, internal network, populated settings, or credentials.
 
 Your task is to inspect the project, document its actual behavior, and create a compact ZIP containing everything necessary to understand, modify, run, and test it in an isolated environment. Do not make unrelated application changes while preparing the handoff.
